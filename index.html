@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhayam</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a1a0e">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-swords" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l12 12M20 4L8 16M13 17.5l4.5-4.5M11 17.5L6.5 13M16 16l4 4M8 16l-4 4"/><circle cx="20.6" cy="20.6" r="1.1" fill="currentColor"/><circle cx="3.4" cy="20.6" r="1.1" fill="currentColor"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="currentColor"/><path d="M12 5v14M7 10h10" stroke="#0007" stroke-width="1.8" fill="none"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 2v20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6 4h14l-3.5 4.5L20 13H6z" fill="currentColor"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 3h11a2 2 0 012 2v11a4 4 0 01-4 4H6a3 3 0 003-3V5a2 2 0 00-2-2z" fill="currentColor"/><path d="M12 8h5M12 11h5M12 14h4" stroke="#0007" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7M8 12h13"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.6-5.9M20 3.5V8.5h-5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 21V7h3v2h2V7h2v2h4V7h2v2h2V7h3v14z" fill="currentColor"/><path d="M10 21v-5a2 2 0 014 0v5z" fill="#0008"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M2.5 19l2-11 5 5L12 5l2.5 8 5-5 2 11z" fill="currentColor"/><rect x="3" y="20" width="18" height="2.4" rx="1" fill="currentColor"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+</defs></svg>
+<audio id="dsnd" preload="auto" src="assets/audio/dice_roll.wav"></audio>
+<audio id="sword" preload="auto" src="assets/audio/capture_sword.mp3"></audio>
+<audio id="ghost" preload="auto" src="assets/audio/ghost_wail.mp3"></audio>
+<div id="dcn"></div>
+<div class="s on" id="sp"><img class="logo" src="assets/images/logo.png" alt="Thayam"><div class="bar"><i></i></div><div class="hl">Loading…</div></div>
+
+<div class="s" id="hm"><img class="logo" src="assets/images/logo.png" alt="Thayam"><input id="nm" maxlength="12" placeholder="Your name">
+<button class="b g" onclick="setup('cpu')"><svg class="ic"><use href="#i-swords"/></svg>Play vs Computer</button>
+<button class="b bl" onclick="setup('pass')"><svg class="ic"><use href="#i-shield"/></svg>Pass &amp; Play (Offline)</button>
+<button class="b p" onclick="online()"><svg class="ic"><use href="#i-flag"/></svg>Play Online</button>
+<button class="b l" onclick="$('#ov').classList.add('on')"><svg class="ic"><use href="#i-scroll"/></svg>How to play</button></div>
+
+<div class="s" id="su"><h2 id="sut"></h2><div class="hl">Coins per player</div><div class="row stepper" id="np"></div>
+<div class="card" id="nms"></div><button class="b g" onclick="startLocal()"><svg class="ic"><use href="#i-swords"/></svg>Start</button><button class="b l" onclick="go('hm')"><svg class="ic"><use href="#i-back"/></svg>Back</button></div>
+
+<div class="s" id="ol"><h2>Play Online</h2><div class="hl">Players</div><div class="row" id="rs"></div><div class="hl">Coins per player</div><div class="row stepper" id="rn"></div>
+<button class="b g" onclick="createRoom()">Create room</button><div style="font-size:13px;opacity:.85">2, 4 or 6 players (Red vs Blue, equal teams), plus optional spectators who never count as players. Pick your color in the room.</div><div>or join a friend’s room (players and spectators use the same room code)</div>
+<input id="jc" maxlength="5" placeholder="ROOM CODE" style="text-transform:uppercase;letter-spacing:4px">
+<button class="b bl" onclick="joinRoom()">Join room</button><div class="err" id="oe"></div><button class="b l" onclick="go('hm')"><svg class="ic"><use href="#i-back"/></svg>Back</button></div>
+
+<div class="s" id="lb"><div>Room code — share with friends</div><div class="code" id="lc"></div>
+<div style="font-weight:700" id="lmode"></div><div class="row" id="lsz"></div>
+<div style="font-weight:700">Choose Your Coin Color</div>
+<div class="row"><div class="chip" id="cR" onclick="pick(0)"><i class="dot r"></i>Red</div><div class="chip" id="cB" onclick="pick(1)"><i class="dot u"></i>Blue</div></div>
+<div class="chip wide" id="cS" onclick="pick(-1)"><svg class="ic"><use href="#i-eye"/></svg>Spectate</div>
+<div class="card" id="ls"></div><div class="err" id="le"></div>
+<button class="b g" id="lst" onclick="hostStart()"><svg class="ic"><use href="#i-swords"/></svg>Start game</button><div id="lw" style="font-size:14px"></div><button class="b l" onclick="leave()"><svg class="ic"><use href="#i-back"/></svg>Leave</button></div>
+
+<div class="s" id="gm" style="justify-content:flex-start;padding-top:8px;gap:8px"><div id="pl"></div><div id="bd"></div>
+<div id="ctl"><div id="dc" style="display:flex;flex-direction:column;gap:7px;perspective:520px"><div class="dv" id="d0" onclick="doThrow()"></div><div class="dv" id="d1" onclick="doThrow()"></div></div><div id="pool" class="row"></div></div>
+<div id="st"></div><button class="b l" style="padding:7px;width:130px;font-size:14px" onclick="if(confirm('Quit this game?'))leave()"><svg class="ic"><use href="#i-x"/></svg>Quit</button></div>
+
+<div class="s" id="wn"><svg class="ic big"><use href="#i-crown"/></svg><h2 id="wt"></h2><div id="rks" style="display:flex;flex-direction:column;gap:8px"></div>
+<button class="b g" id="pa" onclick="again()"><svg class="ic"><use href="#i-again"/></svg>Play again</button><button class="b l" onclick="leave()"><svg class="ic"><use href="#i-home"/></svg>Home</button></div>
+
+<div id="ov" onclick="this.classList.remove('on')"><div class="card"><h2>How to play</h2>
+<div>🎲 Throw two sticks (0–3 each); add them. 0+0 counts as <b>12</b>. A 1, 5, 6 or 12 gives another throw; all values are kept to use in any order.</div>
+<div>🚪 First coin leaves base only on a <b>1</b>. If you have a coin in base and roll a 1 at any point in the turn, that 1 must be used first to bring a coin out — nothing else moves until then, and no other value can bring it out. After your own first 1, a 5 can also bring a coin out or move coins.</div><div>🔁 A coin may pass over or land on your own coin during the turn, but when the turn ends two of your coins can’t share a normal square, so only moves that allow a valid finish are offered.</div>
+<div>➡️ Move along your numbered path to 37, return along the opponent’s path (36→14), then 38 → 39–44 → your inner path to 56.</div>
+<div>🔒 Until you capture one opponent coin, none of your coins can move past the opponent’s square 20 on the return route. One capture, by any of your coins, unlocks all your coins.</div><div>🏆 If all your coins reach your own 38 safe place while the opponent has never captured, you win at once.</div>
+<div>💥 Landing on an opponent on a normal square sends it to base, and you get a bonus throw. ✕ squares block opponents. 44–56 are safe; if Red and Blue meet on 56 both go to base.</div>
+<div>🏁 From 56 you need exactly a 1 to enter the Finish circle. Finish all your coins first to win. You must move if a legal move exists.</div>
+<div>🥚 <b>Every player needs their OWN first 1</b> (🔒 = not yet thrown). A teammate's 1 never unlocks you. Before your own first 1, a 5, 6 or 12 only gives another throw and is not kept as a movement value, and a 2, 3 or 4 ends your turn. After your first 1, your values can be used by you and by teammates who have also thrown their own first 1.</div><div>🏁 Home stretch: when you have a coin on squares 39–56, a value that cannot be used by any coin is simply left unused — the turn only passes when no value you have thrown allows any legal move for any coin.</div><div>✅ Every value you throw is checked against <b>all</b> your coins. A value that no coin can use is invalid and discarded (greyed out); you may spread values across different coins. If that leaves nothing movable, the turn passes.</div><div>🏁 Last coins: when every unfinished coin is on 56, only a <b>1</b> works. It finishes one coin and the turn passes at once (no extra throw). Any other value is discarded and the turn passes.</div><div>💥 Several captures in one set of throws give only <b>one</b> bonus throw; a capture in the next set earns another.</div><div style="text-align:center;opacity:.7">tap to close</div></div></div>
+
+<script src="js/config.js"></script>
+<script src="js/board.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script src="js/online.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body></html>
